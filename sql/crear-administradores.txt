@@ -1,0 +1,11 @@
+-- ============================================================
+-- PASO FINAL · convertir tu cuenta en master_admin y la de Duván en sub_admin
+-- Hazlo DESPUÉS de que cada uno haya creado su cuenta en la página («Entrar → Crear cuenta»).
+-- Cambia 'jesus' y 'duvan' si usaron otros nombres de usuario.
+-- ============================================================
+update public.perfiles set rol = 'master_admin' where usuario = 'jesus';
+update public.perfiles set rol = 'sub_admin'    where usuario = 'duvan';
+
+-- Comprobación: debe mostrar jesus = master_admin y duvan = sub_admin
+select usuario, nombre, rol from public.perfiles order by rol, usuario;
+-- Después: cierra sesión en la página, vuelve a entrar y elige «Administrador».
